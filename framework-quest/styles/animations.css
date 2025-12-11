@@ -1,0 +1,265 @@
+/* Pixel Art Animations - 12fps Aesthetic */
+
+/* Character Animations */
+@keyframes idle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes victory {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(5deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Button Pulse */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+/* Zoom In */
+@keyframes zoom-in {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Float */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Glow Pulse */
+@keyframes glow-pulse {
+    0%, 100% {
+        box-shadow: var(--glow-yellow);
+    }
+    50% {
+        box-shadow: 0 0 16px var(--color-yellow), 0 0 32px var(--color-yellow);
+    }
+}
+
+/* Shake */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* Slide In from Top */
+@keyframes slide-in-top {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide In from Bottom */
+@keyframes slide-in-bottom {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide In from Left */
+@keyframes slide-in-left {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Fade In */
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Fade Out */
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Typewriter Effect */
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Blink */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Confetti Fall */
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(600px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Particle */
+.confetti-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: confetti-fall 3s linear forwards;
+}
+
+.confetti-particle.red {
+    background: var(--color-red);
+}
+
+.confetti-particle.yellow {
+    background: var(--color-yellow);
+}
+
+.confetti-particle.black {
+    background: var(--color-black);
+}
+
+.confetti-particle.white {
+    background: var(--color-white);
+    border: 1px solid var(--color-black);
+}
+
+/* Screen Transitions */
+.screen-transition-out {
+    animation: fade-out 0.3s steps(3) forwards;
+}
+
+.screen-transition-in {
+    animation: fade-in 0.3s steps(3) forwards;
+}
+
+/* Door Opening */
+@keyframes door-open {
+    0% {
+        transform: scaleX(1);
+    }
+    100% {
+        transform: scaleX(0);
+    }
+}
+
+.door.opening {
+    animation: door-open 0.5s steps(5) forwards;
+}
+
+/* Progress Ring Animation */
+.progress-ring__circle {
+    stroke-dasharray: 188.4;
+    stroke-dashoffset: 188.4;
+}
+
+.progress-ring__circle.progress-0 {
+    stroke-dashoffset: 188.4;
+}
+
+.progress-ring__circle.progress-25 {
+    stroke-dashoffset: 141.3;
+}
+
+.progress-ring__circle.progress-50 {
+    stroke-dashoffset: 94.2;
+}
+
+.progress-ring__circle.progress-75 {
+    stroke-dashoffset: 47.1;
+}
+
+.progress-ring__circle.progress-100 {
+    stroke-dashoffset: 0;
+}
+
+/* Utility Classes */
+.animate-pulse {
+    animation: pulse 2s steps(2) infinite;
+}
+
+.animate-shake {
+    animation: shake 0.5s steps(4);
+}
+
+.animate-float {
+    animation: float 2s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glow-pulse 2s ease-in-out infinite;
+}

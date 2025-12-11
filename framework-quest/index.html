@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework Quest - Interactive Framework Selector</title>
+
+    <!-- Pixel Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/typography.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Game Container -->
+        <div class="game-container" id="gameContainer">
+
+            <!-- Camera Permission Screen -->
+            <div class="screen" id="cameraPermissionScreen" style="display: none;">
+                <div class="screen-content">
+                    <div class="title-logo">
+                        <pre class="ascii-title">
+███████╗██████╗  █████╗ ███╗   ███╗███████╗
+██╔════╝██╔══██╗██╔══██╗████╗ ████║██╔════╝
+█████╗  ██████╔╝███████║██╔████╔██║█████╗
+██╔══╝  ██╔══██╗██╔══██║██║╚██╔╝██║██╔══╝
+██║     ██║  ██║██║  ██║██║ ╚═╝ ██║███████╗
+╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝</pre>
+                        <h1 class="subtitle">FRAMEWORK QUEST</h1>
+                    </div>
+
+                    <div class="character-sprite idle" id="introCharacter"></div>
+
+                    <h2 class="pixel-text">🎮 READY TO PLAY?</h2>
+
+                    <div class="info-box">
+                        <h3>📷 Why we need your camera:</h3>
+                        <ul>
+                            <li>• See yourself as a pixel hero</li>
+                            <li>• Control game with head movements</li>
+                            <li>• Nothing recorded or saved</li>
+                            <li>• Works 100% in your browser</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-primary" id="enableCameraBtn">ENABLE CAMERA & START</button>
+                    <button class="btn-secondary" id="keyboardModeBtn">Play with Keyboard Instead</button>
+                </div>
+            </div>
+
+            <!-- Title Screen -->
+            <div class="screen" id="titleScreen">
+                <div class="screen-content">
+                    <div class="hud">
+                        <div class="hud-left">
+                            <span class="lives">LIVES: ♥♥♥</span>
+                        </div>
+                        <div class="hud-right">
+                            <span class="level">LEVEL: 01</span>
+                            <button class="btn-icon" id="settingsBtn">⚙️</button>
+                        </div>
+                    </div>
+
+                    <div class="title-content">
+                        <h1 class="game-title pixel-text">FRAMEWORK QUEST</h1>
+                        <p class="tagline">Choose Your Path Wisely!</p>
+
+                        <div class="character-sprite idle large" id="titleCharacter"></div>
+
+                        <div class="start-container">
+                            <button class="btn-start pixel-text" id="startBtn">▼ START ▼</button>
+                            <div class="progress-ring" id="startProgressRing" style="display: none;">
+                                <svg width="80" height="80">
+                                    <circle class="progress-ring__circle"
+                                            stroke="#E31937"
+                                            stroke-width="4"
+                                            fill="transparent"
+                                            r="36"
+                                            cx="40"
+                                            cy="40"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p class="instructions">USE ARROW KEYS TO SELECT</p>
+                    </div>
+
+                    <div class="pixel-mirror" id="pixelMirror" style="display: none;">
+                        <span class="mirror-label">YOU</span>
+                        <canvas id="pixelCanvas" width="120" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Screens -->
+            <div class="screen" id="questionScreen" style="display: none;">
+                <div class="screen-content">
+                    <div class="hud">
+                        <div class="hud-left">
+                            <button class="btn-text" id="backBtn" style="display: none;">← BACK</button>
+                        </div>
+                        <div class="hud-center">
+                            <span class="level" id="levelIndicator">LEVEL 1-1</span>
+                            <span class="lives">♥♥♥</span>
+                        </div>
+                        <div class="hud-right">
+                            <button class="btn-icon" id="settingsBtn2">⚙️</button>
+                        </div>
+                    </div>
+
+                    <div class="question-content">
+                        <h2 class="question-text pixel-text" id="questionText"></h2>
+
+                        <div class="doors-container">
+                            <div class="door" id="leftDoor" data-zone="LEFT">
+                                <div class="door-content">
+                                    <div class="door-emoji" id="leftEmoji">✉️</div>
+                                    <div class="door-label pixel-text" id="leftLabel">QUICK MISSION</div>
+                                    <div class="door-desc" id="leftDesc">Fast & focused tasks</div>
+                                </div>
+                                <div class="progress-ring door-progress" style="display: none;">
+                                    <svg width="260" height="340">
+                                        <circle class="progress-ring__circle"
+                                                stroke="#FFD700"
+                                                stroke-width="4"
+                                                fill="transparent"
+                                                r="125"
+                                                cx="130"
+                                                cy="170"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="door" id="rightDoor" data-zone="RIGHT">
+                                <div class="door-content">
+                                    <div class="door-emoji" id="rightEmoji">📄</div>
+                                    <div class="door-label pixel-text" id="rightLabel">DETAILED QUEST</div>
+                                    <div class="door-desc" id="rightDesc">Deep & comprehensive work</div>
+                                </div>
+                                <div class="progress-ring door-progress" style="display: none;">
+                                    <svg width="260" height="340">
+                                        <circle class="progress-ring__circle"
+                                                stroke="#FFD700"
+                                                stroke-width="4"
+                                                fill="transparent"
+                                                r="125"
+                                                cx="130"
+                                                cy="170"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hold-indicator">
+                            <div class="progress-dots" id="progressDots">
+                                <span>○○○○○○○○○○</span> HOLD TO SELECT
+                            </div>
+                        </div>
+
+                        <div class="character-sprite idle" id="questionCharacter"></div>
+
+                        <p class="instructions" id="controlInstructions">◄─── USE ARROW KEYS ───►</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div class="screen" id="resultScreen" style="display: none;">
+                <div class="screen-content">
+                    <div class="hud">
+                        <div class="hud-left">
+                            <h2 class="pixel-text">★ LEVEL COMPLETE! ★</h2>
+                        </div>
+                        <div class="hud-right">
+                            <span class="lives">♥♥♥</span>
+                            <button class="btn-icon" id="closeBtn">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="confetti" id="confetti"></div>
+
+                    <div class="result-content">
+                        <div class="result-box">
+                            <h3 class="pixel-text">⚔️ YOU EARNED THE WEAPON: ⚔️</h3>
+
+                            <div class="framework-reveal">
+                                <h1 class="framework-name pixel-text" id="frameworkName">BUILD</h1>
+                                <div class="framework-subtitle">FRAMEWORK</div>
+
+                                <div class="weapon-icon" id="weaponIcon">
+                                    <div class="weapon hammer"></div>
+                                </div>
+
+                                <div class="badge-text">🏆 <span id="badgeName">BUILD BUILDER</span> 🏆</div>
+                            </div>
+                        </div>
+
+                        <div class="stats-box">
+                            <h3>YOUR QUEST STATS:</h3>
+                            <div class="stat-row">
+                                <span class="stat-label">CONTEXT POWER:</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" id="contextBar" style="width: 0%"></div>
+                                    <span class="stat-value" id="contextValue">0%</span>
+                                </div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">PRECISION:</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" id="precisionBar" style="width: 0%"></div>
+                                    <span class="stat-value" id="precisionValue">0%</span>
+                                </div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">MATCH STRENGTH:</span>
+                                <div class="stat-stars" id="matchStars">⭐⭐⭐</div>
+                            </div>
+                        </div>
+
+                        <div class="path-visualization">
+                            <h3>YOUR PATH:</h3>
+                            <div class="path-flow" id="pathFlow"></div>
+                            <p class="social-proof" id="socialProof">👥 87% of heroes with this path use BUILD</p>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn-primary btn-large" id="copyTemplateBtn">
+                                📋 GRAB TEMPLATE
+                            </button>
+                            <button class="btn-secondary" id="restartBtn">
+                                🔄 QUEST AGAIN
+                            </button>
+                        </div>
+
+                        <a href="#" class="comparison-link" id="comparisonLink">
+                            See CRISP weapon instead?
+                        </a>
+
+                        <div class="character-sprite victory" id="victoryCharacter"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Modal -->
+            <div class="modal" id="settingsModal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>⚙️ SETTINGS</h2>
+                        <button class="btn-icon" id="closeSettingsBtn">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="settings-section">
+                            <h3>🎵 AUDIO</h3>
+                            <div class="setting-row">
+                                <label>Background Music</label>
+                                <input type="range" id="musicVolume" min="0" max="100" value="80">
+                                <span id="musicVolumeValue">80%</span>
+                            </div>
+                            <div class="setting-row">
+                                <button class="btn-toggle" id="musicToggle">🎵 Music OFF</button>
+                            </div>
+
+                            <div class="setting-row">
+                                <label>Sound Effects</label>
+                                <input type="range" id="sfxVolume" min="0" max="100" value="100">
+                                <span id="sfxVolumeValue">100%</span>
+                            </div>
+                            <div class="setting-row">
+                                <button class="btn-toggle" id="sfxToggle">🔊 SFX OFF</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>📷 CAMERA</h3>
+                            <div class="setting-row">
+                                <span>Mode: <strong id="currentMode">KEYBOARD</strong></span>
+                            </div>
+                            <div class="setting-row">
+                                <button class="btn-secondary" id="switchModeBtn">ENABLE CAMERA</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>♿ ACCESSIBILITY</h3>
+                            <div class="setting-row">
+                                <label>
+                                    <input type="checkbox" id="reduceMotion">
+                                    Reduce Motion
+                                </label>
+                            </div>
+                            <div class="setting-row">
+                                <label>
+                                    <input type="checkbox" id="highContrast">
+                                    High Contrast
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/config.js"></script>
+    <script src="scripts/state.js"></script>
+    <script src="scripts/storage.js"></script>
+    <script src="scripts/decision-logic.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/controls.js"></script>
+    <script src="scripts/audio.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/game.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

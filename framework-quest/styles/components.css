@@ -1,0 +1,392 @@
+/* Reusable Components */
+
+/* Buttons */
+.btn-primary {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-red);
+    color: var(--color-white);
+    border: var(--border-width) solid var(--color-black);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+    display: inline-block;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    margin: var(--space-1);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.btn-secondary {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-white);
+    color: var(--color-black);
+    border: var(--border-width) solid var(--color-black);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+    display: inline-block;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    margin: var(--space-1);
+}
+
+.btn-secondary:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+}
+
+.btn-text {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    background: transparent;
+    color: var(--color-black);
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-text:hover {
+    color: var(--color-red);
+}
+
+.btn-icon {
+    font-size: var(--text-lg);
+    padding: var(--space-1);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.btn-icon:hover {
+    transform: rotate(15deg);
+}
+
+.btn-start {
+    font-size: var(--text-md);
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-red);
+    color: var(--color-white);
+    border: var(--border-width) solid var(--color-black);
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    animation: pulse 2s steps(2) infinite;
+    margin: var(--space-4) auto;
+    display: block;
+}
+
+.btn-large {
+    font-size: var(--text-base);
+    padding: var(--space-3) var(--space-5);
+}
+
+.btn-toggle {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-white);
+    color: var(--color-black);
+    border: var(--border-thin) solid var(--color-black);
+    cursor: pointer;
+}
+
+.btn-toggle.active {
+    background: var(--color-green);
+    color: var(--color-white);
+}
+
+/* Doors (Option Containers) */
+.door {
+    width: var(--door-width);
+    height: var(--door-height);
+    background: var(--color-white);
+    border: var(--border-width) solid var(--color-black);
+    padding: var(--space-2);
+    position: relative;
+    transition: transform var(--transition-medium);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+}
+
+.door-content {
+    text-align: center;
+    z-index: 1;
+}
+
+.door-emoji {
+    font-size: 48px;
+    margin-bottom: var(--space-2);
+}
+
+.door-label {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+    color: var(--color-black);
+}
+
+.door-desc {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xxs);
+    color: var(--color-gray);
+    margin-top: var(--space-1);
+}
+
+.door.hover,
+.door.selected {
+    transform: scale(1.02);
+    box-shadow: var(--glow-yellow);
+    border-color: var(--color-yellow);
+}
+
+.door.selected {
+    background: var(--color-red);
+    color: var(--color-white);
+}
+
+.door.selected .door-label,
+.door.selected .door-desc {
+    color: var(--color-white);
+}
+
+/* Progress Ring */
+.progress-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.125s step-end;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+/* Info Box */
+.info-box {
+    background: var(--color-cream);
+    border: var(--border-width) solid var(--color-black);
+    padding: var(--space-3);
+    margin: var(--space-3) auto;
+    max-width: 500px;
+    box-shadow: var(--shadow-sm);
+}
+
+.info-box h3 {
+    margin-bottom: var(--space-2);
+}
+
+.info-box ul {
+    text-align: left;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xxs);
+    line-height: 2;
+}
+
+.info-box li {
+    margin: var(--space-1) 0;
+}
+
+/* Character Sprite */
+.character-sprite {
+    width: 48px;
+    height: 48px;
+    background: var(--color-red);
+    border: 2px solid var(--color-black);
+    margin: var(--space-3) auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    position: relative;
+}
+
+.character-sprite.large {
+    width: 64px;
+    height: 64px;
+}
+
+.character-sprite.idle {
+    animation: idle 1s steps(2) infinite;
+}
+
+.character-sprite.victory {
+    animation: victory 0.6s steps(4) infinite;
+}
+
+/* HUD Elements */
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+}
+
+.hud-left,
+.hud-center,
+.hud-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.lives {
+    color: var(--color-red);
+}
+
+.level {
+    font-weight: bold;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--color-cream);
+    border: var(--border-width) solid var(--color-black);
+    padding: var(--space-4);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-pixel);
+}
+
+.modal-body {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+}
+
+/* Settings Sections */
+.settings-section {
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-gray-light);
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    margin-bottom: var(--space-2);
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--space-2) 0;
+    gap: var(--space-2);
+}
+
+.setting-row label {
+    flex: 1;
+}
+
+.setting-row input[type="range"] {
+    flex: 2;
+}
+
+.setting-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+}
+
+/* Pixel Mirror */
+.pixel-mirror {
+    position: fixed;
+    bottom: var(--space-3);
+    right: var(--space-3);
+    width: 120px;
+    text-align: center;
+}
+
+.mirror-label {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xxs);
+    margin-bottom: var(--space-1);
+}
+
+#pixelCanvas {
+    border: var(--border-width) solid var(--color-black);
+    background: var(--color-black);
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Hold Indicator */
+.hold-indicator {
+    text-align: center;
+    margin: var(--space-2) 0;
+}
+
+.progress-dots {
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+    color: var(--color-gray);
+}
+
+/* Comparison Link */
+.comparison-link {
+    display: block;
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: var(--text-xxs);
+    color: var(--color-gray);
+    margin-top: var(--space-2);
+    text-decoration: underline;
+}
+
+.comparison-link:hover {
+    color: var(--color-red);
+}

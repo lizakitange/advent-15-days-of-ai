@@ -1,0 +1,87 @@
+/* CSS Custom Properties - Design System */
+:root {
+    /* Colors - Primary */
+    --color-red: #E31937;           /* 100School brand red */
+    --color-black: #000000;         /* Outlines, text */
+    --color-white: #FFFFFF;         /* Backgrounds */
+    --color-cream: #FFF8DC;         /* Softer backgrounds */
+
+    /* Colors - Accents */
+    --color-yellow: #FFD700;        /* Highlights, stars */
+    --color-green: #00FF00;         /* Success, GO */
+    --color-gray: #808080;          /* Shadows, inactive */
+    --color-gray-light: #C0C0C0;    /* Lighter shadows */
+    --color-gray-dark: #404040;     /* Darker elements */
+
+    /* Colors - Semantic */
+    --color-error: #FF0000;         /* Errors */
+    --color-success: #00FF00;       /* Success states */
+    --color-warning: #FFA500;       /* Warnings */
+
+    /* Typography */
+    --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+    --font-fallback: 'Courier New', monospace;
+
+    /* Font Sizes */
+    --text-xxl: 48px;   /* Framework name */
+    --text-xl: 32px;    /* Title screen */
+    --text-lg: 24px;    /* Headings */
+    --text-md: 20px;    /* Questions */
+    --text-base: 16px;  /* Options, body */
+    --text-sm: 14px;    /* Instructions */
+    --text-xs: 12px;    /* UI elements */
+    --text-xxs: 10px;   /* Fine print */
+
+    /* Line Heights */
+    --line-tight: 1.2;   /* Headings */
+    --line-normal: 1.6;  /* Body text */
+
+    /* Spacing */
+    --space-unit: 8px;
+    --space-1: calc(var(--space-unit) * 1);   /* 8px */
+    --space-2: calc(var(--space-unit) * 2);   /* 16px */
+    --space-3: calc(var(--space-unit) * 3);   /* 24px */
+    --space-4: calc(var(--space-unit) * 4);   /* 32px */
+    --space-5: calc(var(--space-unit) * 5);   /* 40px */
+    --space-6: calc(var(--space-unit) * 6);   /* 48px */
+
+    /* Borders */
+    --border-width: 4px;
+    --border-thin: 2px;
+    --border-thick: 6px;
+
+    /* Border Radius */
+    --radius-none: 0;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Shadows */
+    --shadow-sm: 2px 2px 0 var(--color-black);
+    --shadow-md: 4px 4px 0 var(--color-black);
+    --shadow-lg: 8px 8px 0 var(--color-black);
+
+    /* Glows */
+    --glow-yellow: 0 0 8px var(--color-yellow), 0 0 16px var(--color-yellow);
+    --glow-red: 0 0 8px var(--color-red), 0 0 16px var(--color-red);
+
+    /* Transitions */
+    --transition-fast: 0.1s step-end;
+    --transition-medium: 0.2s step-end;
+    --transition-slow: 0.3s step-end;
+
+    /* Game Dimensions */
+    --game-width: 800px;
+    --game-height: 600px;
+    --door-width: 240px;
+    --door-height: 320px;
+}
+
+/* Accessibility - Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

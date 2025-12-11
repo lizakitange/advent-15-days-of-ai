@@ -1,0 +1,77 @@
+/* Typography Styles */
+
+/* Base Pixel Text */
+.pixel-text {
+    font-family: var(--font-pixel);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Text Effects */
+.text-outline {
+    text-shadow:
+        -2px -2px 0 var(--color-black),
+         2px -2px 0 var(--color-black),
+        -2px  2px 0 var(--color-black),
+         2px  2px 0 var(--color-black);
+}
+
+.text-shadow {
+    text-shadow: var(--shadow-md);
+}
+
+/* ASCII Art Title */
+.ascii-title {
+    font-family: monospace;
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--color-red);
+    text-align: center;
+    margin: 0 auto var(--space-2);
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: var(--font-pixel);
+    line-height: var(--line-tight);
+}
+
+h1 {
+    font-size: var(--text-xl);
+}
+
+h2 {
+    font-size: var(--text-lg);
+}
+
+h3 {
+    font-size: var(--text-base);
+}
+
+/* Body Text */
+p {
+    line-height: var(--line-normal);
+    font-family: var(--font-pixel);
+    font-size: var(--text-xs);
+}
+
+/* Instructions Text */
+.instructions {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    color: var(--color-gray);
+    text-align: center;
+    margin-top: var(--space-2);
+}
+
+/* Tagline */
+.tagline {
+    font-family: var(--font-pixel);
+    font-size: var(--text-sm);
+    text-align: center;
+    margin: var(--space-2) 0;
+}
